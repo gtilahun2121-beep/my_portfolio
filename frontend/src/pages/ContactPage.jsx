@@ -17,12 +17,19 @@ function ContactPage() {
 
   const handleSubmit = async (e) => {
     e.preventDefault()
-    setLoading(true)
     setError('')
     setSuccess(false)
 
+    const name = formData.name.trim()
+    const email = formData.email.trim()
+    const message = formData.message.trim()
+    if (name.length < 2) return setError('Please enter your name.')
+    if (!/^\S+@\S+\.\S+$/.test(email)) return setError('Please enter a valid email address.')
+    if (message.length < 10) return setError('Please include a message of at least 10 characters.')
+
+    setLoading(true)
     try {
-      await contactAPI.submit(formData)
+      await contactAPI.submit({ ...formData, name, email, message })
       setSuccess(true)
       setFormData({ name: '', email: '', subject: '', message: '' })
       // Hide success message after 5 seconds
@@ -197,21 +204,13 @@ function ContactPage() {
 
             <div className="availability">
               <div className="status-indicator"></div>
-              <span>Available for freelance work</span>
+              <span>Open to relevant opportunities</span>
             </div>
 
             <div className="cta-buttons">
               <a 
-                href="https://calendly.com/gtilahun2121/30min" 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="btn btn-secondary"
-              >
-                📅 Schedule a Call
-              </a>
-              <a 
-                href="/resume.pdf" 
-                download="Getanew_Tilahun_Resume.pdf"
+                href="/MY-CV.pdf"
+                download="Getanew_Tilahun_CV.pdf"
                 className="btn btn-outline"
               >
                 📄 Download Resume

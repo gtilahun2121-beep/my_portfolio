@@ -1,56 +1,15 @@
-import { useState, useEffect } from 'react'
-import { useParams } from 'react-router-dom'
-import { projectsAPI } from '../services/api'
+﻿import { useParams, Link } from 'react-router-dom'
+import { FaArrowLeft, FaGithub } from 'react-icons/fa'
 
-function ProjectDetail() {
-  const { id } = useParams()
-  const [project, setProject] = useState(null)
-  const [loading, setLoading] = useState(true)
-
-  useEffect(() => {
-    fetchProject()
-  }, [id])
-
-  const fetchProject = async () => {
-    try {
-      const response = await projectsAPI.getOne(id)
-      setProject(response.data)
-    } catch (error) {
-      console.error('Error fetching project:', error)
-    } finally {
-      setLoading(false)
-    }
-  }
-
-  if (loading) {
-    return <div className="loading">Loading project...</div>
-  }
-
-  if (!project) {
-    return <div className="loading">Project not found</div>
-  }
-
-  return (
-    <div className="project-detail" style={{ color: 'white', padding: '4rem 0' }}>
-      <div className="container">
-        <h1 style={{ fontSize: '3rem', marginBottom: '2rem' }}>{project.title}</h1>
-        <img src={project.image} alt={project.title} style={{ width: '100%', borderRadius: '12px', marginBottom: '2rem' }} />
-        <p style={{ fontSize: '1.25rem', lineHeight: '1.8' }}>{project.description}</p>
-        {project.technologies && (
-          <div style={{ marginTop: '2rem' }}>
-            <h3>Technologies:</h3>
-            <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', marginTop: '1rem' }}>
-              {project.technologies.map(tech => (
-                <span key={tech} style={{ background: '#667eea', padding: '0.5rem 1rem', borderRadius: '6px' }}>
-                  {tech}
-                </span>
-              ))}
-            </div>
-          </div>
-        )}
-      </div>
-    </div>
-  )
+const projects = {
+ qalnet:{title:'QalNet',subtitle:'Digital Equb Platform',problem:'Traditional Equb groups often rely on fragmented records, making contributions and cycle payouts difficult to track clearly.',description:'QalNet provides a structured digital workflow for user management, financial records, authentication and authorization, backend APIs, and database-backed operations.',tech:['React','Node.js','Express','PostgreSQL','JWT'],features:['User and member management','Contribution and payout tracking','Authentication and role authorization','Financial records and reporting','Backend REST APIs']},
+ fitlif:{title:'FitLif',subtitle:'Gym Management System',problem:'Gyms need reliable tools for memberships, attendance, staff coordination, and payment visibility.',description:'FitLif brings members and staff into a focused management system with membership administration, attendance, payments, and QR-based check-ins.',tech:['React','Node.js','MySQL','QR'],features:['Member and staff portals','Membership management','Payment tracking','Attendance records','QR-based check-in']},
+ fertilizer:{title:'National Fertilizer Distribution and Control',subtitle:'Distribution & Accountability System',problem:'Regional distribution is difficult to control without consistent inventory and accountability information.',description:'The system focuses on distribution monitoring, inventory controls, regional tracking, and reporting for a more transparent operational process.',tech:['React','Node.js','Database','Reporting'],features:['Fertilizer distribution monitoring','Inventory management','Regional distribution tracking','Operational reporting','Accountability records']}
 }
 
+function ProjectDetail(){
+ const {id}=useParams(); const project=projects[id]
+ if(!project) return <main style={{minHeight:'70vh',padding:'100px 24px',textAlign:'center'}}><h1>Project not found</h1><Link to="/projects" style={{display:'inline-flex',marginTop:'24px',color:'#929be8'}}>← Back to projects</Link></main>
+ return <main className="project-detail"><div className="container" style={{paddingTop:'90px',paddingBottom:'110px'}}><Link to="/projects" style={{display:'flex',alignItems:'center',gap:'8px',color:'var(--muted)',fontSize:'13px',marginBottom:'40px'}}><FaArrowLeft/> All projects</Link><p style={{color:'#929be8',fontSize:'11px',letterSpacing:'13em',marginBottom:'14px'}}>{project.subtitle}</p><h1 style={{fontSize:'clamp(48px,7vw,78px)',lineHeight:'1',letterSpacing:'-.055em',maxWidth:'900px'}}>{project.title}</h1><div style={{display:'grid',gridTemplateColumns:'1.1fr .9fr',gap:'18px',marginTop:'50px'}}><article style={{border:'1px solid var(--border)',borderRadius:'16px',padding:'36px'}}><p style={{color:'#929be8',fontSize:'11px',marginBottom:'14px'}}>THE CHALLENGE</p><h2 style={{fontSize:'28px',marginBottom:'18px'}}>Problem</h2><p style={{color:'var(--muted)',lineHeight:'1.8'}}>{project.problem}</p></article><article style={{border:'1px solid var(--border)',borderRadius:'16px',padding:'36px'}}><p style={{color:'#929be8',fontSize:'11px',marginBottom:'14px'}}>THE PRODUCT</p><h2 style={{fontSize:'28px',marginBottom:'18px'}}>Overview</h2><p style={{color:'var(--muted)',lineHeight:'1.8'}}>{project.description}</p></article></div><div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:'18px',marginTop:'18px'}}><article style={{border:'1px solid var(--border)',borderRadius:'16px',padding:'36px'}}><h2 style={{fontSize:'22px',marginBottom:'20px'}}>Key features</h2>{project.features.map(feature=><p key={feature} style={{borderTop:'1px solid var(--border)',padding:'12px 0',color:'var(--muted)'}}>— {feature}</p>)}</article><article style={{border:'1px solid var(--border)',borderRadius:'16px',padding:'36px'}}><h2 style={{fontSize:'22px',marginBottom:'20px'}}>Technology</h2><div style={{display:'flex',flexWrap:'wrap',gap:'8px'}}>{project.tech.map(t=> <span key={t} style={{border:'1px solid var(--border)',borderRadius:'999px',padding:'8px 10px',fontSize:'12px',color:'var(--muted)'}}>{t}</span>)}</div><a href="https://github.com/gtilahun2121-beep" target="_blank" rel="noreferrer" style={{display:'inline-flex',alignItems:'center',gap:'8px',marginTop:'30px',fontSize:'13px'}}><FaGithub/> View GitHub profile</a></article></div></div></main>
+}
 export default ProjectDetail

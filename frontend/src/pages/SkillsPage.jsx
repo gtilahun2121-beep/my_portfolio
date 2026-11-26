@@ -1,110 +1,14 @@
-import { useState, useEffect } from 'react'
-import { motion } from 'framer-motion'
-import { skillsAPI } from '../services/api'
+﻿import { motion } from 'framer-motion'
 import './SkillsPage.css'
 
-function SkillsPage() {
-  const [skills, setSkills] = useState([])
-  const [loading, setLoading] = useState(true)
+const groups = [
+ ['Frontend',['React','Next.js','TypeScript','JavaScript','HTML','CSS']],
+ ['Backend',['Node.js','Express.js']],
+ ['Database',['PostgreSQL','MySQL','MongoDB','Prisma']],
+ ['Programming',['JavaScript','TypeScript','Python']],
+ ['Tools',['Git','GitHub','Docker','Postman']],
+ ['Security',['JWT','bcrypt','API security']]
+]
 
-  useEffect(() => {
-    fetchSkills()
-  }, [])
-
-  const fetchSkills = async () => {
-    // Set skills directly (not fetching from API for now)
-    setSkills([
-      // Frontend
-      { name: 'HTML5', category: 'Frontend' },
-      { name: 'CSS3', category: 'Frontend' },
-      { name: 'JavaScript', category: 'Frontend' },
-      { name: 'React', category: 'Frontend' },
-      
-      // Backend
-      { name: 'Node.js', category: 'Backend' },
-      { name: 'PHP', category: 'Backend' },
-      
-      // Database
-      { name: 'MongoDB', category: 'Database' },
-      { name: 'MySQL', category: 'Database' },
-      
-      // Tools
-      { name: 'Git', category: 'Tools' },
-      { name: 'GitHub', category: 'Tools' }
-    ])
-    setLoading(false)
-  }
-
-  const getLevelColor = (level) => {
-    switch (level?.toLowerCase()) {
-      case 'expert': return '#10b981'
-      case 'advanced': return '#3b82f6'
-      case 'intermediate': return '#f59e0b'
-      case 'beginner': return '#6366f1'
-      default: return '#8b5cf6'
-    }
-  }
-
-  const groupedSkills = skills.reduce((acc, skill) => {
-    const category = skill.category || 'Other'
-    if (!acc[category]) {
-      acc[category] = []
-    }
-    acc[category].push(skill)
-    return acc
-  }, {})
-
-  if (loading) {
-    return (
-      <div className="skills-page">
-        <div className="container">
-          <div className="loading">Loading skills...</div>
-        </div>
-      </div>
-    )
-  }
-
-  return (
-    <div className="skills-page">
-      <div className="container">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-        >
-          <h1 className="page-title">My Skills</h1>
-          <p className="page-subtitle">
-            Technologies and tools I work with to build amazing projects
-          </p>
-
-          <div className="skills-container">
-            {Object.keys(groupedSkills).map((category, index) => (
-              <motion.div
-                key={category}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: index * 0.1 }}
-                className="skill-category"
-              >
-                <h2 className="category-title">{category}</h2>
-                <div className="skills-grid">
-                  {groupedSkills[category].map((skill, skillIndex) => (
-                    <motion.div
-                      key={skillIndex}
-                      whileHover={{ scale: 1.05, y: -5 }}
-                      className="skill-card"
-                    >
-                      <div className="skill-name">{skill.name}</div>
-                    </motion.div>
-                  ))}
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </motion.div>
-      </div>
-    </div>
-  )
-}
-
+function SkillsPage(){return <main className="skills-page"><div className="container"><div className="skills-hero"><p>TECHNOLOGY / CAPABILITIES</p><h1>A practical full-stack toolkit.</h1></div><div className="skills-container">{groups.map(([category,skills],index)=><motion.section className="skill-category" key={category} initial={{opacity:0,y:20}}whileInView={{opacity:1,y:0}}viewport={{once:true}}transition={{delay:index*.05}}><header><h2>{category}</h2><span>{String(skills.length).padStart(2,'0')}</span></header><div>{skills.map(skill=><span key={skill}>{skill}</span>)}</div></motion.section>)}</div></div></main>}
 export default SkillsPage

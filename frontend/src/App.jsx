@@ -19,6 +19,10 @@ import AdminStats from './pages/admin/AdminStats'
 import AdminAnalytics from './pages/admin/AdminAnalytics'
 import './App.css'
 
+function NotFound() {
+  return <main style={{ minHeight: '70vh', display: 'grid', placeItems: 'center', textAlign: 'center', padding: '40px' }}><div><p style={{ color: '#929be8', marginBottom: '12px' }}>404 / NOT FOUND</p><h1 style={{ fontSize: '48px', marginBottom: '20px' }}>This page moved.</h1><a href="/" style={{ color: '#929be8' }}>Return home →</a></div></main>
+}
+
 function App() {
   return (
     <Router>
@@ -40,6 +44,7 @@ function App() {
           <Route path="/admin/blogs" element={<AdminBlogs />} />
           <Route path="/admin/stats" element={<AdminStats />} />
           <Route path="/admin/analytics" element={<AdminAnalytics />} />
+          <Route path="*" element={<NotFound />} />
         </Routes>
         <Footer />
         <ScrollToTop />

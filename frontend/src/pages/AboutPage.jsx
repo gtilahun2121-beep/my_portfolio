@@ -23,15 +23,15 @@ function AboutPage() {
 
   const experience = [
     {
-      title: 'Full Stack Developer',
-      company: 'Freelance',
+      title: 'Full-Stack Project Development',
+      company: 'Independent Practice',
       period: '2023 - Present',
-      description: 'Developed full-stack web applications using React, Node.js, and MongoDB. Built responsive user interfaces and RESTful APIs for various clients.',
+      description: 'Designed and developed complete web applications using React, Node.js, Express, and database technologies.',
       achievements: [
-        'Built 10+ web applications with MERN stack',
-        'Developed responsive and modern UIs',
-        'Implemented authentication systems with JWT',
-        'Created RESTful APIs and database designs'
+        'Built responsive user interfaces',
+        'Implemented authentication with JWT',
+        'Created RESTful APIs and database models',
+        'Applied reporting and inventory workflows'
       ]
     },
     {
@@ -249,14 +249,6 @@ function AboutPage() {
             <p>I'm always open to discussing new projects, creative ideas, or opportunities.</p>
             <div className="cta-buttons">
               <a href="/contact" className="btn btn-primary">Get In Touch</a>
-              <a 
-                href="https://calendly.com/gtilahun2121/30min" 
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-secondary"
-              >
-                📅 Schedule a Call
-              </a>
               <button onClick={handleDownloadResume} className="btn btn-secondary">
                 <FaDownload /> Download Resume
               </button>
