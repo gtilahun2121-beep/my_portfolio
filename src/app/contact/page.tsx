@@ -89,8 +89,8 @@ export default function ContactPage() {
                   </div>
                   <div>
                     <p className="text-gray-400 text-sm">Email</p>
-                    <a href="mailto:hello@getnet.dev" className="text-white hover:text-primary-400 transition">
-                      hello@getnet.dev
+                    <a href="mailto:gtilahun2121@gmail.com" className="text-white hover:text-primary-400 transition">
+                      gtilahun2121@gmail.com
                     </a>
                   </div>
                 </div>
@@ -123,7 +123,7 @@ export default function ContactPage() {
                 <h3 className="text-xl font-semibold text-white mb-4">Follow Me</h3>
                 <div className="flex gap-4">
                   <a
-                    href="https://github.com"
+                    href="https://github.com/gtilahun2121-beep"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="w-12 h-12 bg-slate-800 rounded-lg flex items-center justify-center hover:bg-primary-500 transition"
@@ -131,7 +131,7 @@ export default function ContactPage() {
                     <FaGithub className="text-white text-xl" />
                   </a>
                   <a
-                    href="https://linkedin.com"
+                    href="https://www.linkedin.com/in/getanew-tilahun-55650b401/"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="w-12 h-12 bg-slate-800 rounded-lg flex items-center justify-center hover:bg-primary-500 transition"
