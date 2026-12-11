@@ -1,12 +1,9 @@
 import type { Metadata } from 'next'
-import { Inter } from 'next/font/google'
 import './globals.css'
 
-const inter = Inter({ subsets: ['latin'] })
-
 export const metadata: Metadata = {
-  title: 'Getnet - Full Stack Developer Portfolio',
-  description: 'Personal portfolio with CMS and Admin Dashboard',
+  title: 'Getanew Tilahun | Full-Stack Software Developer',
+  description: 'Getanew Tilahun is a Computer Science undergraduate and Full-Stack Developer building practical digital solutions.',
   keywords: ['web developer', 'portfolio', 'full stack', 'react', 'nextjs'],
 }
 
@@ -17,7 +14,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className={inter.className}>{children}</body>
+      <body>{children}</body>
     </html>
   )
 }
